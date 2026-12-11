@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taskly | Smart To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">✓</span> taskly</div>
+      <p class="side-label">WORKSPACE</p>
+      <a class="nav active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="nav" href="#tasks">☷ <span>My Tasks</span></a>
+      <div class="side-note">
+        <div class="note-icon">✦</div>
+        <strong>One task at a time.</strong>
+        <p>Small steps make big progress.</p>
+      </div>
+    </aside>
+
+    <main class="main" id="dashboard">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">YOUR PERSONAL WORKSPACE</span>
+          <h1>Good things take focus.</h1>
+        </div>
+        <div class="today" id="today"></div>
+      </header>
+
+      <section class="stats">
+        <article class="stat-card">
+          <span>Total tasks</span>
+          <strong id="totalCount">0</strong>
+          <small>All your tasks</small>
+        </article>
+        <article class="stat-card">
+          <span>Completed</span>
+          <strong id="completedCount">0</strong>
+          <small>Things you've finished</small>
+        </article>
+        <article class="stat-card">
+          <span>Pending</span>
+          <strong id="pendingCount">0</strong>
+          <small>Still on your list</small>
+        </article>
+      </section>
+
+      <section class="panel add-panel">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">MAKE A PLAN</span>
+            <h2>Add a new task</h2>
+          </div>
+          <span class="sparkle">✦</span>
+        </div>
+
+        <form id="taskForm">
+          <label for="taskTitle">Task name</label>
+          <div class="form-row">
+            <input
+              id="taskTitle"
+              type="text"
+              maxlength="99"
+              placeholder="What do you need to get done?"
+              required
+            >
+            <select id="taskPriority" aria-label="Task priority">
+              <option value="1">High priority</option>
+              <option value="2" selected>Medium priority</option>
+              <option value="3">Low priority</option>
+            </select>
+            <button type="submit" class="primary-btn">+ Add task</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel tasks-panel" id="tasks">
+        <div class="section-heading task-heading">
+          <div>
+            <span class="eyebrow">YOUR TO-DO LIST</span>
+            <h2>Tasks</h2>
+          </div>
+          <button id="undoBtn" class="ghost-btn" type="button">↶ Undo</button>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="pending">Pending</button>
+          <button class="filter" data-filter="completed">Completed</button>
+        </div>
+
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <div id="toast" class="toast" role="status"></div>
+
+      <footer>Made for a more focused day <span>✦</span></footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
